@@ -35,3 +35,12 @@ console.log(findSecondLargest([10, 20]));
     arr[i] != firstLargest to avoid duplicates of the maximum number being mistakenly treated as the second largest. 
     It ensures the result is distinct and accurate.
 */
+
+
+/* 
+    Some corner cases -
+    1. Array is empty
+    2. Array has negative numbers
+    3. Array has duplicates
+    4. Array has infinite numbers
+*/
