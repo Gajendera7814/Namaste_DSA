@@ -22,6 +22,11 @@
         Explanation: Reads 01 from right to left. Therefore it is not a palindrome.
 */
 
+/*
+    lastDigit = num % 10;
+    removeLastDigit = num / 10;
+*/
+
 const isPalindrome = (num) => {
     if (num < 0) return false;
     let rev = 0;
