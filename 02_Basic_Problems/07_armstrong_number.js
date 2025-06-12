@@ -1,5 +1,5 @@
 /*
-    Armstrong Numbers -
+    Leetcode Problem - Armstrong Numbers
 
     You are given a 3-digit number n, Find whether it is an Armstrong number or not.
 
