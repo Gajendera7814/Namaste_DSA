@@ -161,6 +161,10 @@ const removeDuplicates = (arr) => {
             arr[firstPointer] = arr[secondPointer];
         }
     }
+
+    const updatedArray = arr.slice(0, firstPointer + 1);
+    console.log("Updated array:", updatedArray);
+
     return firstPointer + 1;
 };
 console.log(removeDuplicates([1, 1, 2]));
