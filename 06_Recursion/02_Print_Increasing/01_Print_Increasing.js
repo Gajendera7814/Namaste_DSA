@@ -1,8 +1,27 @@
 
 /*<------------------------------------------- Print Increasing -------------------------------------------------------->*/
 
+/*  n = 4 (Bigger Problem)
+
+    1
+    2
+    3
+    4
+
+    n = 3 (Smaller Problem)
+
+    1
+    2
+    3
+    4  --> Just Print 4 here (Self Work)
+
+    PD(4) --> Bigger Problem
+    PD(3) --> Smaller Problem
+    Print(4) --> Self Work
+*/
+
 const PI = (n) => {
-    if(n === 0) return;
+    if(n <= 0) return;
 
     PI(n - 1);
     console.log(n);
