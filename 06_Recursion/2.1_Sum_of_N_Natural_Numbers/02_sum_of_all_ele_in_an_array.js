@@ -23,3 +23,27 @@ console.log(sum(n));  // Output: 11
 
     Total: 1 + 0 + 2 + 3 + 5 = 11
 */
+
+
+/*
+    ✅ Time Complexity
+
+        - Each call to sum(n) results in exactly one recursive call to sum(n - 1), until the base case is hit.
+        - This happens n times, so:
+
+        Time Complexity = O(n)
+
+    ✅ Space Complexity
+
+        - Each recursive call is stored on the call stack until it reaches the base case.
+        - This means the maximum depth of recursion is n.
+        - There's no extra space used apart from the call stack.
+
+        Space Complexity = O(n)
+
+    
+    In Your Case (n = 4):
+
+        Time: 5 calls → O(5)
+        Space: 5 call stack frames → O(5)
+*/
