@@ -18,6 +18,7 @@
         > This loop is the heart of insertion sort — it inserts the element into its correct position.
 */
 
+
 /*
     📊 Dry Run on [5, 1, 6, 2, 4, 3]
 
@@ -29,6 +30,15 @@
     | 4    | 4   | 4          | 6 > 4 → shift, 5 > 4 → shift                | [1, 2, 4, 5, 6, 3]    |
     | 5    | 5   | 3          | 6 > 3 → shift, 5 > 3 → shift, 4 > 3 → shift | [1, 2, 3, 4, 5, 6]    |
 */
+
+
+/*
+    ⚠️ Why prevElem >= 0 is necessary:
+
+    Without it, suppose you're inserting the smallest element (like 1 into [5]), your loop would decrement prevElem to -1, and 
+    then try to access arr[-1], which is undefined in JavaScript. This causes logical errors or unintended behavior.
+*/
+
 
 const insertionSort = (arr) => {
     const n = arr.length;
