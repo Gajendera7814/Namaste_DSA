@@ -57,6 +57,28 @@ class LinkedList {
         this.size = 0;
     }
 
+    /* 🟥 Delete the head node */
+    deleteHead() {
+        if (!this.head) return;
+        this.head = this.head.next;
+        this.size--;
+    }
+
+    /* 🟥 Delete the last node (tail) */
+    deleteTail() {
+        if (!this.head) return;
+        if (!this.head.next) {
+            this.head = null;
+        } else {
+            let curr = this.head;
+            while (curr.next.next) {
+                curr = curr.next;
+            }
+            curr.next = null;
+        }
+        this.size--;
+    }
+
     /* 🟥 Delete node at specific index */
     deleteAtIndex(index) {
         /* Corner Cases */
@@ -110,5 +132,11 @@ node3.next = node4;
 list.head = node1;
 list.size = 4;
 
-list.deleteAtIndex(1);    /* Removes 20 */
-list.printList();         /* 10 → 30 → 40 → null */
+list.deleteHead();        /* Removes 10 */
+list.printList();         /* 20 → 30 → 40 → null */
+
+list.deleteTail();        /* Removes 40 */
+list.printList();         /* 20 → 30 → null */
+
+list.deleteAtIndex(1);    /* Removes 30 */
+list.printList();         /* 20 → null */
