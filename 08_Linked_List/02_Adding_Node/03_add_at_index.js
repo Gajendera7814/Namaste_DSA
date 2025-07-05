@@ -32,6 +32,24 @@
         head → [1] → [2] → [6] → [3] → [4] → null
 */
 
+/*
+    🧠 How to Approach addAtIndex(index, value)
+
+    1. Create a new node with the given value.
+
+    2. Handle corner cases:
+        - If index === 0, insert at the head.
+        - If index === size, insert at the tail.
+        - If index < 0 or index > size, return without inserting.
+
+    3. Traverse the list to reach the node at position (index - 1) and store it in curr.
+
+    4. Link the new node:
+        - Set newNode.next = curr.next
+        - Set curr.next = newNode
+
+    5. Increment the list size to reflect the new node.
+*/
 
 class Node {
     constructor(val) {
