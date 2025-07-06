@@ -74,19 +74,101 @@
         | [1, 2, 3, 4, 5, 6]   | 4 (second middle) |  [4, 5, 6]  |
 */
 
-const middleNode = (head) => {
-    let slowPointer = head;
-    let fastPointer = head;
 
-    while (fastPointer != null && fastPointer.next != null) { /* Corner Cases */
+/*
+    📊 Dry Run: Input = [1, 2, 3, 4, 5]
+
+        | Step | slowPointer.val | fastPointer.val |   Operation                       |
+        |------|-----------------|-----------------|-----------------------------------|
+        | 0    | 1               | 1               | Initial pointers                  |
+        | 1    | 2               | 3               | slow + 1, fast + 2                |
+        | 2    | 3               | 5               | slow + 1, fast + 2                |
+        | 3    | -               | null            | loop ends (fastPointer is null)   |
+
+        ✅ Result: slowPointer is at node 3 → Middle of [1, 2, 3, 4, 5]
+
+
+    📊 Dry Run: Input = [1, 2, 3, 4, 5, 6]
+
+        | Step | slowPointer.val | fastPointer.val | Operation        |
+        |------|-----------------|-----------------|------------------|
+        | 0    | 1               | 1               | Initial pointers |
+        | 1    | 2               | 3               | slow +1, fast +2 |
+        | 2    | 3               | 5               | slow +1, fast +2 |
+        | 3    | 4               | null            | loop ends        |
+
+        ✅ Result: slowPointer is at node 4 → Middle of [1, 2, 3, 4, 5, 6] (for even length, returns 2nd middle)
+
+
+    📌 Explanation
+
+        - slowPointer moves 1 node at a time.
+        - fastPointer moves 2 nodes at a time.
+        - When fastPointer reaches the end:
+            - slowPointer is at the middle.
+*/
+
+/* ✅ Definition for singly-linked list node */
+class ListNode {
+    constructor(val, next = null) {
+        this.val = val;
+        this.next = next;
+    }
+}
+
+
+/* ✅ Helper: Convert array to linked list Because LeetCode gives us a linked list, but in VS Code we only have arrays.
+    So we need to build the linked list manually for local testing. */
+
+const arrayToList = (arr) => {
+    if (arr.length === 0) return null;
+    let head = new ListNode(arr[0]);
+    let current = head;
+
+    for (let i = 1; i < arr.length; i++) {
+        current.next = new ListNode(arr[i]);
+        current = current.next;
+    }
+    return head;
+};
+
+
+/* ✅ Helper: Convert linked list to array This is for display purposes in console, so we can see the output clearly.*/
+const listToArray = (head) => {
+    const result = [];
+
+    while (head !== null) {
+        result.push(head.val);
+        head = head.next;
+    }
+    return result;
+};
+
+
+/* ✅ Main function: Find the middle node of the linked list */
+const middleNode = (head) => {
+    let slowPointer = head;  /* Moves one step at a time */
+    let fastPointer = head;  /* Moves two steps at a time */
+
+    /* When fastPointer reaches the end, slowPointer will be at the middle */
+    while (fastPointer !== null && fastPointer.next !== null) {
         slowPointer = slowPointer.next;
         fastPointer = fastPointer.next.next;
     }
-    
+
+    /* Return the middle node (not just value, full node onwards) */
     return slowPointer;
 };
-console.log(middleNode([1, 2, 3, 4, 5]));
-console.log(middleNode([1, 2, 3, 4, 5, 6]));
+
+let head1 = arrayToList([1, 2, 3, 4, 5]);      /* Odd-length list */
+let head2 = arrayToList([1, 2, 3, 4, 5, 6]);   /* Even-length list */
+
+let mid1 = middleNode(head1);
+let mid2 = middleNode(head2);
+
+console.log(listToArray(mid1)); /* Output: [3, 4, 5] */
+console.log(listToArray(mid2)); /* Output: [4, 5, 6] */
+
 
 /*
     ⏰ Time Complexity: O(n)
