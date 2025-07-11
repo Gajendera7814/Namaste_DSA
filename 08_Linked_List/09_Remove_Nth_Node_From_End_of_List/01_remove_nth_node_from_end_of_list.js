@@ -48,7 +48,7 @@
 */
 
 /*
-    📘 Problem: Remove the N-th node from the end of the list.
+    📘 Problem: Remove the N-th node from the end of the list. (Two Pass Solution)
 
         Steps:-
 
