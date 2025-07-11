@@ -19,24 +19,92 @@
         Input: head = [7, 7, 7, 7], val = 7, Output: []
 */
 
-
 /*
-    🔍 Dry Run Input: [1, 2, 6, 3, 4, 5, 6], val = 6
+    💡 Concept of Sentinel Node:
 
-    Let’s go step-by-step through the loop:
+        Whenever I need to delete a node from a linked list, the first thing that comes to mind is the "Sentinel Node" 
+        (also known as a dummy node).
 
-    1. Linked list: 1 -> 2 -> 6 -> 3 -> 4 -> 5 -> 6
-    2. prev = dummy (-> 1)
-    3. prev.next.val = 1 ≠ 6 → move prev
-    4. prev.next.val = 2 ≠ 6 → move prev
-    5. prev.next.val = 6 == val → remove node with 6: skip to 3
-    6. prev.next.val = 3 ≠ 6 → move prev
-    7. prev.next.val = 4 ≠ 6 → move prev
-    8. prev.next.val = 5 ≠ 6 → move prev
-    9. prev.next.val = 6 == val → remove node with 6: skip to null
-    10. Done.
+        1. It acts as a watcher for the next element in the list.
+        2. It makes it easier to handle deletions from the very beginning (head) of the list, which can be tricky without it.
 
-    Final linked list: 1 -> 2 -> 3 -> 4 -> 5 → Output: [1, 2, 3, 4, 5]
+    🔗 Example:
+
+    Original list:
+
+        head → [1] → [2] → [6] → [3] → [4] → [5] → [6] → null
+
+    With sentinel node added:
+
+        sentinel (prev) → [] → [1] → [2] → [6] → [3] → [4] → [5] → [6] → null
+        ↳ The sentinel node always starts before the head and helps manage edge cases smoothly.
+
+        
+
+    ✅ Input: remove all 6's from:
+        
+        head → [1] → [2] → [6] → [3] → [4] → [5] → [6] → null
+        
+        sentinel → [] → [1] → [2] → [6] → [3] → [4] → [5] → [6] → null
+                    ↑    ↑
+                   Prev  head
+        
+
+        We initialize: let prev = sentinel;
+
+        Note:- At every iteration, we evaluate prev.next.
+
+
+        🔁 Step-by-Step Dry Run:
+
+            1️⃣ Check: prev = sentinel, prev.next = [1]
+
+                1 !== 6 → keep it
+                Move prev → [1]
+
+            2️⃣ Check: prev = [1], prev.next = [2]
+
+                2 !== 6 → keep it
+                Move prev → [2]
+
+            3️⃣ Check: prev = [2], prev.next = [6]
+
+                6 === val → delete it
+                → prev.next = prev.next.next
+                → skip [6], now list is:
+
+                sentinel → [] → [1] → [2] → [3] → [4] → [5] → [6] → null
+
+                prev remains at [2] (we don't move forward yet)
+
+            4️⃣ Check: prev = [2], prev.next = [3]
+
+                3 !== 6 → keep it
+                Move prev → [3]
+
+            5️⃣ Check: prev = [3], prev.next = [4]
+
+                4 !== 6 → keep it
+                Move prev → [4]
+
+            6️⃣ Check: prev = [4], prev.next = [5]
+
+                5 !== 6 → keep it
+                Move prev → [5]
+
+            7️⃣ Check: prev = [5], prev.next = [6]
+
+                6 === val → delete it
+                → prev.next = prev.next.next
+                → now list is:
+
+                sentinel → [] → [1] → [2] → [3] → [4] → [5] → null
+                
+                prev stays at [5]
+
+        ✅ Final Linked List: head → [1] → [2] → [3] → [4] → [5] → null
+        
+        🔚 Output: [1, 2, 3, 4, 5]
 */
 
 
