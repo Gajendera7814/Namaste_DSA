@@ -37,3 +37,112 @@ const lengthOfLastWord = (str) => {
     return result[lastLength].length;
 };
 console.log(lengthOfLastWord("   fly me   to   the moon  ")); /* Output: 4 */
+
+
+
+
+/*<----------------------------=----- Two-Pointer / Reverse Traversal Technique ---------------------------------->*/
+
+/*
+    🧠 Behind the Approach (Why It Works)
+
+    1. str.length - 1 starts from the end of the string.
+    2. First loop skips any trailing spaces.
+    3. Second loop counts non-space characters (i.e. the last word).
+    4. No need to split the string into an array, so it's space-efficient.
+*/
+
+/*
+    Input: "   fly me   to   the moon  "
+
+    🔍 Step-by-Step Execution
+
+        1. Initial Setup
+
+        let n = str.length - 1;  ---> last index
+
+
+        Input string: "   fly me   to   the moon  "
+        Length = 30, so n = 29
+
+
+    2. Trim trailing spaces (while loop #1)
+
+        while (n >= 0) {
+            if (str[n] != " ") break;
+            --n;
+        }
+
+
+        Characters at the end (indexes 29, 28) are spaces, so:
+
+            str[29] = ' ', so n = 28
+            str[28] = ' ', so n = 27
+            str[27] = 'n' → not space → break
+
+        🟢 n = 27 (pointing to last non-space character = 'n' from "moon")
+
+
+    3. Count characters of the last word (while loop #2)
+
+        let count = 0;
+        while (n >= 0) {
+            if (str[n] === " ") break;
+            --n;
+            ++count;
+        }
+
+
+        Now count the characters of the last word:
+
+            str[27] = 'n' → count = 1, n = 26
+            str[26] = 'o' → count = 2, n = 25
+            str[25] = 'o' → count = 3, n = 24
+            str[24] = 'm' → count = 4, n = 23
+            str[23] = ' ' → break
+
+        🟢 Final count = 4
+
+    ✅ Final Output: return count;  --->  4
+*/
+
+const lengthOfLastWords = (str) => {
+    /* trim all the spaces at the end */
+    let n = str.length - 1;
+
+    while (n >= 0) {
+        if (str[n] != " ") break;
+        --n;
+    }
+
+    /* Count the character till you reach a space */
+    let count = 0;
+    while (n >= 0) {
+        if (str[n] === " ") break;
+        --n;
+        ++count;
+    }
+
+    return count;
+};
+console.log(lengthOfLastWords("Hello World")); // Output: 5
+console.log(lengthOfLastWords("   fly me   to   the moon  ")); // Output: 4
+
+
+/*
+    ⏱️ Time Complexity: O(n), Where n is the length of the input string.
+
+        - The function scans the string once from right to left.
+        - In the worst case, both loops together iterate through all characters once.
+        - No nested loops or recursion.
+
+        So, Time Complexity = O(n)
+    
+
+    💾 Space Complexity: O(1)
+
+        - The function uses only a few integer variables: n, count.
+        - No extra data structures like arrays, stacks, or objects are used.
+
+        So, Space Complexity = O(1) (constant space)
+*/
