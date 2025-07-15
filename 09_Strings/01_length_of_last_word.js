@@ -146,3 +146,69 @@ console.log(lengthOfLastWords("   fly me   to   the moon  ")); // Output: 4
 
         So, Space Complexity = O(1) (constant space)
 */
+
+
+
+
+/*<--------------------------------- Reverse Traversal with Flag-Based Word Counting --------------------------------->*/
+
+/*
+    📘 Input: "   fly me   to   the moon  ", Length = 30
+
+    Last non-space character is at index 27 (the 'n' in "moon")
+
+
+    📊 Dry Run Table
+
+        | Step |  i  | str[i] |  count  |               Action                   |
+        |------|-----|--------|---------|----------------------------------------|
+        | 1    | 29  | ' '    | 0       | Skip (still trailing space)            |
+        | 2    | 28  | ' '    | 0       | Skip                                   |
+        | 3    | 27  | 'n'    | 1       | Count incremented                      |
+        | 4    | 26  | 'o'    | 2       | Count incremented                      |
+        | 5    | 25  | 'o'    | 3       | Count incremented                      |
+        | 6    | 24  | 'm'    | 4       | Count incremented                      |
+        | 7    | 23  | ' '    | 4       | Break (we finished counting last word) |
+
+    ✅ Final Output: count = 4 → return 4
+*/
+
+
+/*
+    🔁 Flow Approach:
+
+    - Skipped all trailing spaces
+    - Counted characters of last word (moon)
+    - Stopped on space after the last word
+    - Returned the character count of the last word
+*/
+
+const LengthOfLastWords = (str) => {
+    let count = 0;
+
+    for (let i = str.length - 1; i >= 0; i--) {
+        if (str[i] !== " ") {
+            count++;
+        } else if (count > 0) {
+            break;
+        }
+    }
+
+    return count;
+};
+
+console.log(LengthOfLastWords("   fly me   to   the moon  ")); // Output: 4
+
+/*
+    ⏱️ Time Complexity: O(n), Where n is the length of the input string.
+
+        - The loop runs from the end of the string to the beginning (i = str.length - 1 to i = 0).
+        - In the worst case, the entire string is traversed (e.g., "word" or all spaces).
+        - No nested loops or function calls.
+
+
+    💾 Space Complexity: O(1)
+
+        - Only a few variables are used: count and i.
+        - No arrays, no extra memory allocation.
+*/
