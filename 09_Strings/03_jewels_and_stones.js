@@ -134,3 +134,76 @@ console.log(numJewelsInStone("aA", "aAAbbbb"));  // Output: 3
         - No additional data structures are used.
         - Only integer variables like count, i, and j.
 */
+
+
+
+
+
+/*<---------------------------------------- Using Hash Set Lookup Approach ---------------------------------------->*/
+
+/*
+    🧪 Dry Run (Input: "aA", "aAAbbbb")
+
+    1. jewels = "aA"
+
+        Convert to Set: jSet = { 'a', 'A' }
+
+    2. stones = "aAAbbbb"
+
+        Loop through each character:
+
+        'a' → in jSet → count = 1
+        'A' → in jSet → count = 2
+        'A' → in jSet → count = 3
+        'b' → not in jSet → count remains 3
+        'b' → ...
+        'b' → ...
+        'b' → ... (no change in count)
+
+    ✅ Final result: 3
+*/
+
+const findJewelsInStones = (jewels, stones) => {
+    let jSet = new Set();
+
+    for (let i = 0; i < jewels.length; i++) {
+        jSet.add(jewels[i]);
+    }
+
+    let count = 0;
+
+    for (let j = 0; j < stones.length; j++) {
+        if (jSet.has(stones[j])) {
+            count++;
+        }
+    }
+
+    return count;
+};
+
+console.log(findJewelsInStones("aA", "aAAbbbb")); // Output: 3
+
+
+/*
+    ⏱️ Time Complexity: O(J + S)
+
+        Let: J = jewels.length, S = stones.length
+
+        🔹 Step-by-step:
+
+        1. for (let i = 0; i < jewels.length; i++) → O(J)
+
+            - Inserts each jewel character into the Set.
+
+        2. for (let j = 0; j < stones.length; j++) → O(S)
+
+            - For each stone, checks if it's in the Set (O(1) per lookup).
+
+
+    🧠 Space Complexity: O(J)
+
+        🔹 Step-by-step:
+
+        1. Set stores each unique jewel character → O(J) space.
+        2. Other variables like count and loop indices use constant space → O(1).
+*/
