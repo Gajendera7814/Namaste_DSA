@@ -20,6 +20,8 @@
         Output: "bacd"
 */
 
+/* Jump 2k step and reverse k elements */
+
 /*
     ✅ Approach:
 
