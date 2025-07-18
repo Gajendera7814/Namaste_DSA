@@ -151,3 +151,86 @@ console.log(isPalindrome("A man, a plan, a canal: Panama"));  // Output: true
 
         So total auxiliary space used: O(n)
 */
+
+
+
+
+
+/*<-------------------------------------------- Using 2-Pointer Approach -------------------------------------------->*/
+
+
+/*
+    🔁 Dry Run
+
+    Input: "race a car"
+
+    Step 1: Convert to lowercase: "race a car" → "race a car"
+
+    Initialize: i = 0, j = 9 (str.length - 1)
+
+
+    | i | str[i] | j | str[j] | Action                                    |
+    |---|--------|---|--------|-------------------------------------------|
+    | 0 |  'r'   | 9 |  'r'   | 'r' === 'r' → i++, j--                    |
+    | 1 |  'a'   | 8 |  'a'   | 'a' === 'a' → i++, j--                    |
+    | 2 |  'c'   | 7 |  ' '   | space is non-alphanumeric → j-- → j = 6   |
+    | 2 |  'c'   | 6 |  'c'   | 'c' === 'c' → i++, j--                    |
+    | 3 |  'e'   | 5 |  ' '   | space is non-alphanumeric → j-- → j = 4   |
+    | 3 |  'e'   | 4 |  'a'   | 'e' !== 'a' → return false ❌             |
+
+
+    ❌ Output: false
+*/
+
+/*
+    ✅ Approach Used: Two-Pointer Technique
+
+    - One pointer starts from the beginning i, the other from the end j.
+    - Ignore non-alphanumeric characters using RegEx: /[a-z0-9]/i
+    - Compare both characters; if they match, move both pointers inward.
+    - If at any point characters don’t match, return false.
+    - If the loop ends, it’s a palindrome → return true.
+*/
+
+const isValidPalindrome = (str) => {
+    str = str.toLowerCase();
+    let i = 0;
+    let j = str.length - 1;
+
+    while (i < j) {
+        if (!str[i].match(/[a-z0-9]/i)) {           /* Skip non-alphanumeric from left */
+            i++;
+        } else if (!str[j].match(/[a-z0-9]/i)) {    /* Skip non-alphanumeric from right */
+            j--;
+        } else if (str[i] === str[j]) {             /* If chars match, move inward */
+            i++;
+            j--;
+        } else {                                    /* If chars don't match, return false */
+            return false;
+        }
+    }
+
+    return true;
+};
+console.log(isValidPalindrome(" ")); // Output: true
+console.log(isValidPalindrome("race a car")); // Output: false
+
+/*
+    ⏱️ Time Complexity: O(n)
+
+        - str.toLowerCase() takes O(n) time where n is the length of the input string.
+        - The while loop traverses the string from both ends using two pointers i and j.
+        - Each character is checked at most once, so the loop runs in O(n) time.
+        - The RegEx .match(/[a-z0-9]/i) inside the loop is constant time for each character.
+
+    👉 Total time complexity: O(n) + O(n) = O(n)
+
+
+    💾 Space Complexity: O(1)
+
+        - No extra data structures are created.
+        - Only a few variables (i, j, and the modified str) are used.
+        - str.toLowerCase() may create a new string, but still counts as O(1) auxiliary space.
+
+    👉 Total space complexity: O(1)
+*/
