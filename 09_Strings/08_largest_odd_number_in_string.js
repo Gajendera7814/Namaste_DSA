@@ -77,7 +77,8 @@ console.log(largestOddNumber("524012"));
         - The while loop may check each digit once from right to left → Worst case: all digits are even → loop runs n times.
         - Inside the loop:
 
-        - Number(num[n]) % 2 takes constant time.
+            - Number(num[n]) % 2 takes constant time.
+            
         - If an odd digit is found at position i, num.substring(0, i + 1) takes O(i + 1) time, which is still O(n) in worst case.
 
     👉 So overall: Time Complexity = O(n)
