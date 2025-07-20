@@ -161,19 +161,19 @@ console.log(longestCommonPrefix(["flow", "flower", "flight"]));
 /*
     💡 Idea:
 
-        - By sorting the array, the strings with the smallest difference in characters will be positioned farthest apart 
+        - By sorting the string, the strings with the smallest difference in characters will be positioned farthest apart 
           (i.e., at the start and end).
 
-        - So the longest common prefix for the entire array must be the common prefix of the first and last strings.
+        - So the longest common prefix for the entire string must be the common prefix of the first and last strings.
 
 
     👇 How It Works (Step-by-Step):
 
         Input: ["geeksforgeeks", "geeks", "geek", "geezer"]
 
-    🔁 Step 1: Sort the array
+    🔁 Step 1: Sort the string
 
-        arr.sort();
+        str.sort();
 
         After sorting lexicographically: ["geek", "geeks", "geeksforgeeks", "geezer"]
 
@@ -192,13 +192,13 @@ console.log(longestCommonPrefix(["flow", "flower", "flight"]));
     ✅ Output: "gee"
 */
 
-const longestCommonPrefixs = (arr) => {
-    /* Sort the array of strings */
-    arr.sort();
+const longestCommonPrefixs = (strs) => {
+    /* Sort the strings */
+    strs.sort();
 
     /* Get the first and last strings after sorting */
-    let first = arr[0];
-    let last = arr[arr.length - 1];
+    let first = strs[0];
+    let last = strs[strs.length - 1];
     let minLength = Math.min(first.length, last.length);
 
     let i = 0;
