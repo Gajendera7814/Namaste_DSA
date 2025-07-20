@@ -193,7 +193,6 @@ console.log(longestCommonPrefix(["flow", "flower", "flight"]));
 */
 
 const longestCommonPrefixs = (arr) => {
-
     /* Sort the array of strings */
     arr.sort();
 
