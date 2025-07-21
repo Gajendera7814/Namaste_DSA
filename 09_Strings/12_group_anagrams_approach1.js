@@ -117,6 +117,10 @@
     Final Output: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
 */
 
+/*
+    Note →  Sorting → Key that should identify anagram uniquely. 
+*/
+
 const groupAnagrams = (strs) => {
     let map = {};
 
