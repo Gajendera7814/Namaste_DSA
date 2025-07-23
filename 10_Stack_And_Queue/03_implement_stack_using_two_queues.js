@@ -124,6 +124,17 @@
     Final State: q1 = [1, 2], Stack (top to bottom): [2, 1]
 */
 
+/*
+    Approach: 
+
+    1. Push --> enqueue into q1 (add)
+
+    2. Pop --> dequeue (n - 1) elements add to q2, dequeue return last element, exchange q1 <---> q2.
+
+    3. Top --> dequeue (n - 1) elements from q1 push to q2 return last element add that also to q2 and q1 <---> q2 exchange.
+
+    4. Empty --> Size of q1 == 0 return false else true
+*/
 
 var MyStack = function() {
     this.q1 = [];
@@ -197,3 +208,44 @@ for (let i = 0; i < commands.length; i++) {
 };
 
 console.log("Output:", output); // Output: [ null, null, null, 2, 2, false ]
+
+
+
+
+
+/*<--------------------------------------- Implement Stack using Two Queues --------------------------------------->*/
+
+const MyStack = function() {
+    this.queue = [];
+};
+
+MyStack.prototype.push = function() {
+    this.queue.push(x);
+};
+
+MyStack.prototype.pop = function() {
+    let n = this.queue.length;
+
+    for (let i = 0; i < n - 1; i++) {
+        this.queue.push(this.queue.shift());
+    }
+
+    return this.queue.shift();
+};
+
+MyStack.prototype.top = function() {
+    let n = this.queue.length;
+
+    for (let i = 0; i < n - 1; i++) {
+        this.queue.push(this.queue.shift());
+    }
+
+    let front = this.queue[0];
+    this.queue.push(this.queue.shift());
+
+    return front;
+};
+
+MyStack.prototype.empty = function() {
+    return this.queue.length === 0;
+};
