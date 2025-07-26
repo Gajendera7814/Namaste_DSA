@@ -39,6 +39,8 @@
  
 */
 
+/*<------------------------------------ Remove Outermost Parentheses - with Stack ------------------------------------>*/
+
 /*
     Approach:-
 
@@ -193,4 +195,83 @@ console.log(removeOuterParentheses("(()())(())(()(()))"));
 
         - The stack holds at most n elements → O(n)
         - The ans string (or array) stores the final result, which could be up to n in size → O(n)
+*/
+
+
+
+
+
+/*<---------------------------------- Remove Outermost Parentheses - without Stack ---------------------------------->*/
+
+/*
+    ✅ Input: "(()())(())"
+
+    🧠 Logic:
+
+        level = -1 is used to track nesting level.
+        For each '(': Increase level, add to ans if level ≥ 1.
+        For each ')': Add to ans if level ≥ 1, then decrease level.
+
+
+    🧾 Dry Run Table
+
+        | i | str[i] | Action           | level (before) | level (after) |  Append to ans?  | ans        |
+        |---|--------|------------------|----------------|---------------|------------------|------------|
+        | 0 |  (     | level++          | -1             | 0             | ❌ No           |   ""       |
+        | 1 |  (     | level++          | 0              | 1             | ✅ Yes (()      |   "("      |
+        | 2 |  )     | append + level-- | 1              | 0             | ✅ Yes ())      |   "()"     |
+        | 3 |  (     | level++          | 0              | 1             | ✅ Yes (()      |   "()("    |
+        | 4 |  )     | append + level-- | 1              | 0             | ✅ Yes ())      |   "()()"   |
+        | 5 |  )     | append + level-- | 0              | -1            | ❌ No           |   "()()"   |
+        | 6 |  (     | level++          | -1             | 0             | ❌ No           |   "()()"   |
+        | 7 |  (     | level++          | 0              | 1             | ✅ Yes (()      |   "()()("  |
+        | 8 |  )     | append + level-- | 1              | 0             | ✅ Yes ())      |   "()()()" |
+        | 9 |  )     | append + level-- | 0              | -1            | ❌ No           |   "()()()" |
+
+    ✅ Final Output: "()()()"
+*/
+
+const removeOuterParenthese = (str) => {
+    let level = -1;
+    let ans = "";
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === "(") {
+            level++;
+            ans += (level ? str[i] : "");
+        } else {
+            ans += (level ? str[i] : "");
+            level--;
+        }
+    }
+    return ans;
+};
+console.log(removeOuterParenthese("()()"));
+console.log(removeOuterParenthese("(()())(())"));
+
+/*
+    ✅ Time Complexity
+
+        - The loop runs once for every character in the string → O(n).
+        - Inside the loop:
+
+            - level++ / level--: constant time.
+            - String concatenation: ans += str[i] creates a new string in JavaScript since strings are immutable.
+
+        🔸 So although each concatenation is O(k) where k is current length of ans, the worst-case total cost of repeated += can become O(n²).
+
+        ✅ To maintain O(n) time, prefer using:
+
+
+        🟩 Final Time Complexity: O(n²) worst-case with +=
+        ✅ O(n) if you use an array with .join("")
+
+
+    ✅ Space Complexity
+
+    ans: Stores a substring of size ≤ n → O(n)
+    level: Just an integer → O(1)
+    No auxiliary data structures used.
+
+    🟩 Final Space Complexity: O(n)
+
 */
