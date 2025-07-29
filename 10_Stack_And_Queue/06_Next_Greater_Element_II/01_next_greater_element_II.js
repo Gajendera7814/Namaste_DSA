@@ -23,6 +23,31 @@
         Input: nums = [1, 2, 3, 4, 3],  Output: [2, 3, 4, -1, 4]
 */
 
+const nextGreaterElement = (arr) => {
+    let doubleArr = [...arr, ...arr];
+    let n = doubleArr.length;
+    let stack = [];
+    let ans = Array(n).fill(-1);
+    stack.push(doubleArr[n - 1]);
+
+    for (let i = (2 * n) - 2; i >= 0; i--) {
+        while (stack.length) {
+            let top = stack[stack.length - 1];
+
+            if (doubleArr[i] < top) {
+                ans[i] = top;
+                break;
+            } else {
+                stack.pop();
+            }
+        }
+        stack.push(doubleArr[i]);
+    }
+    return ans.slice(0, n / 2);
+};
+console.log(nextGreaterElement([1, 2, 3, 4, 3])); // Output: [2, 3, 4, -1, 4]
+
+
 /*
     Approach:
 
