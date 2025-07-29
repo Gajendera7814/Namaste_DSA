@@ -144,3 +144,27 @@ const nextGreaterElements = (arr) => {
     return ans.slice(0, n);
 };
 console.log(nextGreaterElements([73, 74, 75, 71, 69, 72, 76, 73])); // Output: [74, 75, 76, 72, 72, 76, -1, 74]
+
+
+/*
+    ⏱️ Time Complexity: O(n)
+
+        - for (let i = (2 * n) - 2; i >= 0; i--)
+    
+            - You iterate from 2n - 2 to 0, so the loop runs 2n - 1 times ⇒ O(2n) = O(n).
+
+        Inside the loop:
+
+            Each element is pushed and popped at most once from the stack:
+
+            - You push arr[i % n] once.
+            - You pop when the top is smaller or equal.
+
+        Hence, each element is processed at most twice (push + pop) ⇒ also O(n).
+
+
+    📦 Space Complexity
+
+        ans → stores n results ⇒ O(n)
+        stack → at worst, all n elements are in the stack ⇒ O(n)
+*/
