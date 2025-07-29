@@ -49,7 +49,7 @@ console.log(nextGreaterElement([1, 2, 3, 4, 3])); // Output: [2, 3, 4, -1, 4]
 
 
 /*
-    Approach:
+    Optimize Approach:
 
     Initialize: 
     
