@@ -202,13 +202,13 @@ console.log(nextGreaterToLeft([100, 80, 60, 70, 60, 75, 85])); // Output: [1, 1,
 
 
 /*
-    Time Complexity -
+    ⏱️ Time Complexity -
 
         - The outer loop runs O(n).
         - The inner while loop only pops elements from the stack once for each element.
         - Each element is pushed and popped at most once, making the overall complexity O(n).
 
-    Space Complexity -
+    💾 Space Complexity -
 
         - The result array stores n elements → O(n).
         - The stack can store at most n elements → O(n).
@@ -273,6 +273,6 @@ const stockSpanProblems = (prices) => {
 console.log(stockSpanProblems([100, 80, 60, 70, 60, 75, 85])); /* Output: [1, 1, 1, 2, 1, 4, 6] */
 
 /*
-    Time Complexity - O(n)
-    Space Complexity: O(n)
+    ⏱️ Time Complexity - O(n)
+    💾 Space Complexity: O(n)
 */
