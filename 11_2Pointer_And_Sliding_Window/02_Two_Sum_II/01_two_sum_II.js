@@ -87,7 +87,6 @@ console.log(twoSum([2, 7, 11, 15], 9)); // Output: [1, 2]
         - In the worst case, the loop runs once for every element — either i++ or j-- in each step.
         - So the loop runs at most n times, where n = arr.length.
 
-
     🧠 Space Complexity: O(1)
 
         - No additional data structures are used (no map, set, etc.).
