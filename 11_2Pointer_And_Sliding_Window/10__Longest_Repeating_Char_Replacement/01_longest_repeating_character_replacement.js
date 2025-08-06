@@ -44,6 +44,119 @@
 
 
 /*
+    ✅ Initial Setup:
+
+        str = "AABABBA"
+        k = 1
+        i = 0, j = 0
+        map = Array(26).fill(0) → all 0s
+        map['A'] = 1 → map[0] = 1 (A = charCode 65 → index 0)
+        maxWindow = 0
+
+
+    🔁 Loop Begins — while (j < str.length)
+
+        🔹 Step 1: i = 0, j = 0, window = "A"
+
+            map = [1, 0, 0, ..., 0]
+            isWindowValid(map, k): totalCount = 1, maxCount = 1 → valid since (1 - 1) ≤ 1
+
+            maxWindow = max(0, 1) = 1
+            j++ → j = 1
+            str[1] = 'A' → map[0] += 1 → map = [2, 0, ..., 0]
+
+
+        🔹 Step 2: i = 0, j = 1, window = "AA"
+
+            map = [2, 0, ..., 0]
+            isWindowValid → total = 2, max = 2 → (2 - 2) = 0 ≤ k → ✅ valid
+            maxWindow = max(1, 2) = 2
+            j++ → j = 2
+            str[2] = 'B' → map[1] += 1 → map = [2, 1, ..., 0]
+
+
+        🔹 Step 3: i = 0, j = 2, window = "AAB"
+
+            map = [2, 1]
+            isWindowValid → total = 3, max = 2 → (3 - 2) = 1 ≤ k → ✅ valid
+            maxWindow = max(2, 3) = 3
+            j++ → j = 3
+            str[3] = 'A' → map[0] += 1 → map = [3, 1]
+
+
+        🔹 Step 4: i = 0, j = 3, window = "AABA"
+
+            map = [3, 1]
+            isWindowValid → total = 4, max = 3 → (4 - 3) = 1 ≤ k → ✅ valid
+            maxWindow = max(3, 4) = 4
+            j++ → j = 4
+            str[4] = 'B' → map[1] += 1 → map = [3, 2]
+
+
+        🔹 Step 5: i = 0, j = 4, window = "AABAB"
+
+            map = [3, 2]
+            isWindowValid → total = 5, max = 3 → (5 - 3) = 2 > k → ❌ not valid
+            shrink window: map['A']-- → map = [2, 2]
+            i++ → i = 1
+
+
+        🔹 Step 6: i = 1, j = 4, window = "ABAB"
+
+            map = [2, 2]
+            isWindowValid → total = 4, max = 2 → (4 - 2) = 2 > k → ❌
+            shrink window: map['A']-- → map = [1, 2]
+            i++ → i = 2
+
+
+        🔹 Step 7: i = 2, j = 4, window = "BAB"
+
+            map = [1, 2]
+            isWindowValid → total = 3, max = 2 → (3 - 2) = 1 ≤ k → ✅ valid
+            maxWindow = max(4, 3) = 4
+            j++ → j = 5
+            str[5] = 'B' → map[1] += 1 → map = [1, 3]
+
+
+        🔹 Step 8: i = 2, j = 5, window = "BABB"
+
+            map = [1, 3]
+            isWindowValid → total = 4, max = 3 → (4 - 3) = 1 ≤ k → ✅ valid
+            maxWindow = max(4, 4) = 4
+            j++ → j = 6
+            str[6] = 'A' → map[0] += 1 → map = [2, 3]
+
+
+        🔹 Step 9: i = 2, j = 6, window = "BABBA"
+
+            map = [2, 3]
+            isWindowValid → total = 5, max = 3 → (5 - 3) = 2 > k → ❌
+            shrink window: map['B']-- → map = [2, 2]
+            i++ → i = 3
+
+
+        🔹 Step 10: i = 3, j = 6, window = "ABBA"
+
+            map = [2, 2]
+            isWindowValid → total = 4, max = 2 → (4 - 2) = 2 > k → ❌
+            shrink window: map['A']-- → map = [1, 2]
+            i++ → i = 4
+
+
+        🔹 Step 11: i = 4, j = 6, window = "BBA"
+
+            map = [1, 2]
+            isWindowValid → total = 3, max = 2 → (3 - 2) = 1 ≤ k → ✅ valid
+            maxWindow = max(4, 3) = 4
+            j++ → j = 7 (loop ends)
+
+        ✅ Final Output: return maxWindow = 4
+
+    🔚 Final Answer: 4
+*/
+
+
+/*
     Function to find the length of the longest substring where we can replace at most 'k' characters to make 
     all characters in the substring the same
 */
@@ -93,5 +206,24 @@ const isWindowValid = (map, k) => {
     /* If we can replace the remaining characters (total - maxCount) with at most 'k' changes, it's valid */
     return (totalCount - maxCount <= k);
 };
-
 console.log(characterReplacement("AABABBA", 1)); // Output: 4
+console.log(characterReplacement("AABEAFAABEAFA", 2)); // Output: 5
+
+
+/*
+    ⏱️ Time Complexity: O(26 * n) = O(n)
+
+        Let n = str.length
+
+        Breakdown:
+
+        - The main loop (while (j < str.length)) runs up to n times — j moves forward once per iteration.
+        - Inside each loop, we call isWindowValid(map, k), which iterates over the 26 letters → constant time O(26).
+        - So, total time: O(n * 26) → O(n)
+
+
+    🧠 Space Complexity: O(1)
+
+        - We use a fixed-size array of 26 integers (map) to store character frequencies.
+        - No additional space depends on n or the input size.
+*/
