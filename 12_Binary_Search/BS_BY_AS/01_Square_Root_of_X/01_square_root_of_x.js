@@ -78,7 +78,7 @@ const mySqrt = (x) => {
     let end = Math.floor(x / 2);
 
     while (start <= end) {
-        let mid = Math.floor(start + (end - start) / 2);
+        let mid = start + Math.floor((end - start) / 2);
         if (x === mid * mid) {
             return mid;
         } else if (x < mid * mid) {
