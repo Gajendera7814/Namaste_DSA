@@ -138,3 +138,22 @@ const solution = (isBadVersion) => {
 };
 const findFirstBadVersion = solution(isBadVersion);
 console.log(findFirstBadVersion(10)); // Output: 4
+
+/*
+    ⏱️ Time Complexity
+
+        - We are doing a binary search on versions from 1 to n.
+
+        - In each iteration, we halve the search space: n → n/2 → n/4 → ... → 1
+    
+        🔁 The number of iterations = log₂(n).
+
+        🔸 Calling isBadVersion(mid) is O(1) each time.
+
+        🔸 So: Time Complexity = O(log n)
+    
+    🧠 Space Complexity = O(1)
+
+        - Only a few variables are stored (left, right, mid) → constant space.
+        - No recursion, no extra data structures.
+*/
