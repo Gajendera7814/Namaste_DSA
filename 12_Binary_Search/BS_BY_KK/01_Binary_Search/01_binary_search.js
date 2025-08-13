@@ -15,7 +15,7 @@
     [2, 4, 6, 9, 11, 12, 14, 20, 36, 48]
 
 
-    How to identify -
+    🎯 How to identify -
 
         1. Array is in sorted form
         2. Find the middle element
@@ -23,52 +23,46 @@
         4. if middle element === target element (ans).
 
 
-    How it is work ?
+    🔍 How it is work ?
 
-        Step - 1
+    🔁 Step - 1
 
-             0  1  2  3  4   5   6   7    8   9
-            [2, 4, 6, 9, 11, 12, 14, 20, 36, 48],  target = 36
-             S           mid                  e
+         0  1  2  3  4   5   6   7    8   9
+        [2, 4, 6, 9, 11, 12, 14, 20, 36, 48],  target = 36
+         S           mid                  e
 
-            mid = (start + (end - start) / 2); 
-            mid = (0 + (9 - 0) / 2) = 4.
+        🔸 mid = (start + (end - start) / 2); 
+           mid = (0 + (9 - 0) / 2) = 4.
 
-            check target element === mid element (NO)
-            36 == 11 (NO)
+        👉 check target element === mid element (NO) → 36 == 11 (NO)
+        ✅ Then Search in the right half of the array.
 
-            Then Search in the right half of the array.
+    🔁 Step - 2
 
-        Step - 2
+         5    6   7  8   9
+        [12, 14, 20, 36, 48]
+         s       mid     e
+        
+        🔸 mid = (5 + (9 - 5) / 2) = 7.
 
-             5    6   7  8   9
-            [12, 14, 20, 36, 48]
-             s       mid     e
-            
-            mid = (5 + (9 - 5) / 2) = 7.
+        👉 check target element == mid element (NO) → 36 == 20 (NO)
+        ✅ Then Search in the right half of the array.
 
-            check target element == mid element (NO)
-            36 == 20 (NO)
+    🔁 Step - 3
 
-            Then Search in the right half of the array.
-
-        Step - 3
-
-             8   9
-            [36, 48]
-             s,   e
-            mid
-            
-            mid = (8 + (9 - 8) / 2) = 8
-
-            check target element == mid element (Yes)
-            36 == 36 (Yes) Ans
+          8   9
+        [36, 48]
+         s,   e
+        mid
+        
+        🔸 mid = (8 + (9 - 8) / 2) = 8
+        👉 check target element == mid element (Yes) → 36 == 36 (Yes) Ans
 */
 
 
 /*
-    How to find Time Complexity of Binary Search
-    ---------------------------------------------
+    ✅ How to find Time Complexity of Binary Search
+    <---------------------------------------------->
 
     [           |           ] --->  N
                 [     |     ] --->  N/2
@@ -88,7 +82,7 @@
     log(N) = k
     k = log(N)
 
-    Time Complexity = log(n)
+    🔸 Time Complexity = log(n)
 */
 
 
@@ -118,8 +112,7 @@
     | 2         | 5     | 9   | 7    |  20      | 36 > 20 → Search right half  | start = 8            |
     | 3         | 8     | 9   | 8    |  36      | 36 == 36 → Target found      | Return 8             |
 
-    Output: 8 (Index of 36 in the array)
-
+    🎯 Output: 8 (Index of 36 in the array)
 */
 
 const BinarySearch = (arr, target) => {
