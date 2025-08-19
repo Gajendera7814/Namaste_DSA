@@ -98,3 +98,8 @@ console.log(ceiling([2, 3, 5, 9, 14, 16, 18], 9));  // Output: 9
 console.log(ceiling([2, 3, 5, 9, 14, 16, 18], 4));  // Output: 5
 console.log(ceiling([2, 3, 5, 9, 14, 16, 18], 15)); // Output: 16
 console.log(ceiling([2, 3, 5, 9, 14, 16, 18], 14)); // Output: 14
+
+/*
+    ⏱️ Time complexity = O(log n)
+    🧠 Space complexity = O(1)
+*/
