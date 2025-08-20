@@ -1,6 +1,6 @@
 /*
-    Peak Index in Mountain Array      Leetcode Problem     OR   Find Peak Element (Leetcode Problem)
-    <--------------------------->    <---------------->         <----------------------------------->
+    Peak Index in Mountain Array      Leetcode Problem - 852    OR    Find Peak Element     Leetcode Problem - 162
+    <--------------------------->    <---------------------->         <---------------->   <---------------------->
 
     In a mountain array, the peak index is the index of the element that is greater than or equal to its adjacent elements. 
     The array must first increase to a maximum value (the peak) and then decrease afterwards. To find the peak index.
