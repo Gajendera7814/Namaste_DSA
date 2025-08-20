@@ -1,6 +1,6 @@
 /*
-    Find in Mountain Array     Leetcode Problem
-    <-------------------->     <--------------->
+    Find in Mountain Array     Leetcode Problem - 1095
+    <-------------------->     <---------------------->
 
     Problem Statement - To find an element in a mountain array, you need to first identify the peak of the mountain. 
     A mountain array is defined as being strictly increasing up to a certain point (the peak) and then strictly decreasing 
