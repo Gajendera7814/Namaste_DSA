@@ -25,6 +25,21 @@
         where the peak element is 6.
 */
 
+/*
+    🎯 Steps Followed
+    <----------------->
+
+    🔸 Initialize l = 0 and r = arr.length - 1.
+
+    🔸 While l < r:
+        
+        👉 Find middle: m = l + floor((r - l) / 2)
+    
+        🔸 If arr[m] < arr[m + 1] → we are in ascending slope → shift l = m + 1
+        🔸 Else → we are in descending slope or peak → move r = m
+    
+        👉 Loop ends when l == r, that’s the index of a peak.
+*/
 
 /*
     🔍 Input: [1, 2, 1, 3, 5, 6, 4]
