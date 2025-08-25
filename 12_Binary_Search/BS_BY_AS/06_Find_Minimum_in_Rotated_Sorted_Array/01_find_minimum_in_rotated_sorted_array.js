@@ -56,6 +56,23 @@
     ✅ Final Answer: 0
 */
 
+/*
+    🎯 Steps Followed
+    <----------------->
+
+    🔸 Initialize l = 0 and r = a.length - 1.
+
+    🔸 While l ≤ r:
+        
+        🔸 If a[l] ≤ a[r] → subarray is sorted → return a[l].
+
+        👉 Find middle: m = l + floor((r - l) / 2)
+    
+        🔸 If a[m] < a[m - 1] → pivot found → return a[m]
+        🔸 If a[l] > a[m] → rotation point is left → r = m - 1
+        🔸 Else → rotation point is right → l = m + 1
+*/
+
 const findMin = (arr) => {
     let start = 0;
     let end = arr.length - 1;
