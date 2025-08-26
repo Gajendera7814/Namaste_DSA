@@ -138,3 +138,95 @@ console.log(searchRange([1, 1, 2, 2, 3, 3, 3, 3, 3, 4, 4, 5], 3)); // Output: [4
 
         ✅ Space Complexity = O(1)
 */
+
+
+
+
+
+/*<---------------------------------------------- Approach - 2 ---------------------------------------------->*/
+
+/*
+    🎯 Steps Follows
+    <--------------->
+
+    🔸 Binary search for the first index (on match, shift right side).
+    🔸 Binary search for the last index (on match, shift left side).
+    🔸 Update ans[0] and ans[1] accordingly.
+*/
+
+/*
+               0  1   2  3  4  5
+    🔍 Input: [5, 7, 7, 8, 8, 10],  target = 8
+               s               e
+
+    🔁 First While Loop → Find First Occurrence
+
+        🔸 l = 0, r = 5
+        🔸 m = 2 → arr[2] = 7 < 8 → move right → l = 3
+
+        🔸 l = 3, r = 5
+        🔸 m = 4 → arr[4] = 8 = target → ans[0] = 4, now search left side → r = 3
+
+        🔸 l = 3, r = 3
+        🔸 m = 3 → arr[3] = 8 = target → ans[0] = 3, move left → r = 2
+
+        👉 Now l = 3, r = 2 → loop ends.
+
+        ✅ First occurrence found at index 3 (ans[0] = 3)
+
+
+    🔁 Second While Loop → Find Last Occurrence
+
+        🔸 Reset l = 0, r = 5
+        🔸 m = 2 → arr[2] = 7 < 8 → move right → l = 3
+
+        🔸 l = 3, r = 5
+        🔸 m = 4 → arr[4] = 8 = target → ans[1] = 4, move right → l = 5
+
+        🔸 l = 5, r = 5
+        🔸 m = 5 → arr[5] = 10 > 8 → move left → r = 4
+        
+        👉 Now l = 5, r = 4 → loop ends.
+
+        ✅ Last occurrence found at index 4 (ans[1] = 4)
+
+    🎯 Final Answer: [3, 4]
+*/
+
+const searchRanges = (arr, target) => {
+    let l = 0;
+    let r = arr.length - 1;
+    let ans = [-1, -1];
+
+    while (l <= r) {
+        let m = l + Math.floor((r - l) / 2);
+        if (arr[m] === target) {
+            ans[0] = m;
+            r = m - 1;
+        } else if (arr[m] < target) {
+            l = m + 1;
+        } else {
+            r = m - 1;
+        }
+    }
+
+    l = 0;
+    r = arr.length - 1;
+
+    while (l <= r) {
+        let m = l + Math.floor((r - l) / 2);
+        if (arr[m] === target) {
+            ans[1] = m;
+            l = m + 1;
+        } else if (arr[m] < target) {
+            l = m + 1;
+        } else {
+            r = m - 1;
+        }
+    }
+
+    return ans;
+};
+console.log(searchRanges([5, 7, 7, 8, 8, 10], 8)); // Output: [3, 4]
+console.log(searchRanges([5, 7, 7, 8, 8, 10], 6)); // Output: [-1, -1]
+console.log(searchRanges([1, 1, 2, 2, 3, 3, 3, 3, 3, 4, 4, 5], 3)); // Output: [4, 8]
