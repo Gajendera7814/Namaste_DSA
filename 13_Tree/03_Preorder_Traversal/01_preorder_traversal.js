@@ -41,9 +41,9 @@ const preorderTraversal = (root) => {
 
     const traversal = (curr) => {
         if (!curr) return;
-        ans.push(curr.val);
-        traversal(curr.left);
-        traversal(curr.right);
+        ans.push(curr.val);    /* Store Root */
+        traversal(curr.left);  /* Left Sub Tree */
+        traversal(curr.right); /* Right Sub Tree */
     };
     traversal(root);
 
