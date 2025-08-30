@@ -36,6 +36,13 @@
         └─ traversal(9)
 */
 
+/*
+    ✅ Preorder Execution Order
+    <-------------------------->
+
+    👉 Root Node --→ Left Node --→ Right Node
+*/
+
 const preorderTraversal = (root) => {
     const ans = [];
 
