@@ -89,3 +89,56 @@ console.log(preorderTraversal([1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]));
         👉 O(n) worst case,
         👉 O(log n) average case
 */
+
+
+
+/* Node structure for the binary tree */
+class Node {
+    constructor(val) {
+        this.data = val;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+/* Preorder Traversal (Root -> Left -> Right) */
+const preOrderTraversal = (root) => {
+    const ans = [];
+
+    const traversal = (curr) => {
+        if (!curr) return;     // base case
+        ans.push(curr.data);   // visit node
+        traversal(curr.left);  // left subtree
+        traversal(curr.right); // right subtree
+    };
+
+    traversal(root);
+    return ans;
+};
+
+/* Manually creating the sample binary tree
+        1
+       / \
+      2   3
+     / \    \
+    4   5    8
+       / \   /
+      6   7 9
+*/
+
+const root = new Node(1);
+root.left = new Node(2);
+root.right = new Node(3);
+
+root.left.left = new Node(4);
+root.left.right = new Node(5);
+
+root.right.right = new Node(8);
+
+root.left.right.left = new Node(6);
+root.left.right.right = new Node(7);
+
+root.right.right.left = new Node(9);
+
+const result = preOrderTraversal(root);
+console.log(result); // Output: [1, 2, 4, 5, 6, 7, 3, 8, 9]
