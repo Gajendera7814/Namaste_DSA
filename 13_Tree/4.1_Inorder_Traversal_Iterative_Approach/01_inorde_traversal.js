@@ -29,6 +29,24 @@
     👉 Left Node --→ Root Node --→ Right Node
 */
 
+/*
+    🎯 Approach
+    <----------->
+
+    🔸 An empty stack to simulate recursion.
+    
+    🔹 A pointer curr starting at root.
+    
+    🔸 Traverse Left: Keep pushing nodes to the stack while moving to the left child.
+
+    🔹 Visit Node:
+    
+        🔸 When no more left nodes, pop from the stack.
+        🔸 Add the node’s value to the result array ans.
+    
+    🔸 Traverse Right: Move curr to the right child and repeat.
+*/
+
 const inorderTraversal = (root) => {
     let ans = [];
     let stack = [];
