@@ -28,6 +28,22 @@
     👉 Root Node --→ Left Node --→ Right Node
 */
 
+/*
+    🎯 Approach
+    <----------->
+
+    🔸 If the tree is empty (root is null), return an empty array.
+    
+    🔸 Initialize a stack with the root node and an empty result array ans.
+    
+    🔹 While the stack is not empty:
+    
+        🔸 Pop the top node from the stack and add its value to ans.
+        🔸 Push the right child first, then the left child (if they exist), so the left child is processed first.
+    
+    🔹 Return the result array ans.
+*/
+
 const preorderTraversal = (root) => {
     if (!root) return [];
     let ans = [];
