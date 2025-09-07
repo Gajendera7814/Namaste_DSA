@@ -1,6 +1,6 @@
 /*
-    Binary Tree Level Order Traversal     Leetcode Problem - 102
-    <-------------------------------->    <--------------------->
+    Binary Tree Level Order Traversal - (Iterative Approach) Using Queue    Leetcode Problem - 102
+    <------------------------------------------------------------------>    <--------------------->
 
     Given the root of a binary tree, return the level order traversal of its nodes' values. 
     (i.e - from left to right, level by level).
@@ -69,7 +69,7 @@ const levelorder = (root) => {
 
 
 
-/*<------------------------------------- Level Order Traversal Using Queue ------------------------------------->*/
+/*<-------------------------- Level Order Traversal (Iterative Approach) Using Queue -------------------------->*/
 
 /*
     ✅ Initial Tree Structure:
