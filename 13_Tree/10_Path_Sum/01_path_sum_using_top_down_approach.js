@@ -38,7 +38,9 @@
     🎯 Using Top-Down Approach
     <------------------------->
 
-    At leaf node = (leaf.val + cuuSum) === targetSum
+    🔸 At each node, we add the current node's value to the running sum (currSum).
+    🔹 If we reach a leaf node and the sum equals the targetSum, we update ans = true.
+    🔸 We recursively check both left and right subtrees.
 */
 
 /*
