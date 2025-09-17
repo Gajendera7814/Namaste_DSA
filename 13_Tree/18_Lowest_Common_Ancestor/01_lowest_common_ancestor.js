@@ -28,6 +28,22 @@
 */
 
 /*
+    🎯 Approach
+    <----------->
+
+    🔸 Use post-order traversal to explore the tree.
+
+    🔸 Recursively count how many of the target nodes (p or q) are found in the left and right subtrees.
+
+    🔸 If the current node is either p or q, increment the count.
+
+    🔸 When the total count from left + right + current node becomes 2, this node is the Lowest Common Ancestor.
+
+    🔸 Return the stored lca node after traversal.
+*/
+
+
+/*
     Here’s a step-by-step dry run of the algorithm using the input:
 
     ✅ Tree structure (visual representation):
