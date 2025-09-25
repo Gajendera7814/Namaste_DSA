@@ -193,3 +193,30 @@ root.right.right.left = new TreeNode(75);
 root.right.right.right = new TreeNode(85);
 
 console.log(isValidBST(root)); // Expected output: true
+
+
+/*
+    ⏱️ Time Complexity
+
+        🔸 Each node is visited once.
+        🔸 At each node:
+
+            🔹 We do constant work (comparison with lowerBound and higherBound).
+            🔹 Then recursively check left and right subtrees.
+
+        So, total time complexity = proportional to the number of nodes n.
+
+        👉 Time Complexity = O(n)
+
+    💾 Space Complexity
+
+        🔸 The recursion depth depends on the height of the tree (h).
+        🔸 No extra data structures (besides recursion stack) are used.
+
+        So,
+
+        🔹 Best case (balanced tree): Height h = log n → O(log n).
+        🔹 Worst case (skewed tree, like a linked list): Height h = n → O(n).
+
+        👉 Space Complexity = O(h) → O(log n) for balanced, O(n) for skewed.
+*/
