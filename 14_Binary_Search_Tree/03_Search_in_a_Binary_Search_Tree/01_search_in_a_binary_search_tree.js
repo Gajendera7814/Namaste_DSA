@@ -96,7 +96,7 @@ const searchBST = (root, val) => {
             if (curr.val < val) {
                 curr.right && traversal(curr.right); /* Search in Right SubTree. */
             } else {
-                curr.left && traversal(curr.left); /* Search in Lefteft SubTree. */
+                curr.left && traversal(curr.left);   /* Search in Lefteft SubTree. */
             }
         }
     };
